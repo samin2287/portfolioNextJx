@@ -78,7 +78,7 @@ const Banner = () => {
               </Button>
 
               <Button
-                href="https://drive.google.com/file/d/1PTYnuO-ks4EVe_wdok-n0k4g8ZeI2ev6/view?usp=sharing"
+                href="https://drive.google.com/file/d/1FOeP9_VgQIvIc3Wdufqno_cfl9sZfoSx/view?usp=drive_link"
                 target="_blank"
                 rel="noopener noreferrer"
                 title="Download Zubayer Mahmud Samin's CV"

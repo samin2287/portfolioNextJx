@@ -37,6 +37,12 @@ export const socialLink = [
     url: "https://wa.me/+8801640916341",
     icon: "FaWhatsapp",
   },
+  {
+    id: 5,
+    name: "X",
+    url: "https://x.com/SaminZubayer",
+    icon: "FaXTwitter",
+  },
 ];
 
 // All Portfolio Projects Fallback Data

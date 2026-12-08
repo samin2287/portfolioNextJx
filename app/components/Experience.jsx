@@ -26,18 +26,18 @@ const certifications = [
     skills: ["React.js", "Next.js", "Node.js", "MongoDB", "Express", "Tailwind CSS"],
     verified: true,
   },
-  // {
-  //   title: "Frontend Developer Professional Specialization",
-  //   issuer: "Professional Development Track",
-  //   issuerUrl: "#", // Replace with institution website URL
-  //   period: "2023 - 2024",
-  //   credentialId: "FEND-SPEC-9921",
-  //   certificateUrl: "#", // Replace with online certificate URL
-  //   description:
-  //     "Advanced curriculum covering component design patterns, modern JavaScript (ES6+), React state architecture, UI/UX principles, and accessible web standards (WCAG).",
-  //   skills: ["JavaScript ES6+", "React Hooks", "State Management", "UI/UX", "Clean Code"],
-  //   verified: true,
-  // },
+  {
+    title: "National Skills Certificate – Web Design (Level 3)",
+    issuer: "National Skills Development Authority, NSDA",
+    issuerUrl: "#", // Replace with institution website URL
+    period: "2025 - 2026",
+    credentialId: "NSC-ICT-WD-L3-001695",
+    certificateUrl: "https://drive.google.com/file/d/1XRGjHXnN2H3IpYxCIuubxb0_y9TOR212/view?usp=drive_link", // Replace with online certificate URL
+    description:
+      "Official National Skills Certificate in Web Design, Level 3, issued under the National Skills Development Authority (NSDA), Bangladesh.",
+    skills: ["Work With Core JavaScript", "Work with CSS and use CSS framework for web design", "Work with HTML",  "Practice Occupational Safety and Health (OSH) Standard in ICT"],
+    verified: true,
+  },
   {
     title: "Webflow Visual Development & CMS Architecture",
     issuer: "Creative IT Institute",

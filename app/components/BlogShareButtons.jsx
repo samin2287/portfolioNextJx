@@ -1,7 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import { FaTwitter, FaLinkedinIn, FaLink, FaCheck } from "react-icons/fa";
+import { FaLinkedinIn, FaLink, FaCheck } from "react-icons/fa";
+import { FaXTwitter } from "react-icons/fa6";
 
 export default function BlogShareButtons({ title, slug }) {
   const [copied, setCopied] = useState(false);
@@ -60,7 +61,7 @@ export default function BlogShareButtons({ title, slug }) {
           aria-label="Share on X (Twitter)"
           title="Share on X"
           className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-gray-800/80 hover:bg-gray-700 text-gray-300 hover:text-sky-400 border border-gray-700 transition-all duration-200 cursor-pointer shadow-sm">
-          <FaTwitter className="w-3.5 h-3.5" />
+          <FaXTwitter className="w-3.5 h-3.5" />
         </button>
 
         <button
