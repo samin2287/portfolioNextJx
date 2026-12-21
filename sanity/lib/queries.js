@@ -71,3 +71,22 @@ export const projectsQuery = groq`
     caseStudy
   }
 `;
+
+// Published blog posts for sitemap.xml (excludes drafts and missing slugs)
+export const sitemapPostsQuery = groq`
+  *[_type == "post" && !(_id in path("drafts.**")) && defined(slug.current) && slug.current != ""] | order(date desc, _updatedAt desc) {
+    "slug": slug.current,
+    date,
+    _updatedAt
+  }
+`;
+
+// Published portfolio projects for sitemap.xml (excludes drafts)
+export const sitemapProjectsQuery = groq`
+  *[_type == "project" && !(_id in path("drafts.**"))] | order(_createdAt desc) {
+    _id,
+    "slug": slug.current,
+    _updatedAt,
+    _createdAt
+  }
+`;

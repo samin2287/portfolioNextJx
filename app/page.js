@@ -11,6 +11,7 @@ import FAQ from "./components/FAQ";
 import Blog from "./components/Blog";
 import { client } from "../sanity/lib/client";
 import { postsQuery, projectsQuery } from "../sanity/lib/queries";
+import { portfolioData } from "./components/constant";
 
 // ISR: Cache static HTML and revalidate in background every 60 seconds
 export const revalidate = 60;
@@ -37,13 +38,17 @@ async function getInitialData() {
 
 export default async function Home() {
   const { initialPosts, initialProjects } = await getInitialData();
+  const projectCount =
+    initialProjects.length > 0
+      ? initialProjects.length
+      : portfolioData.all.length;
 
   return (
     <main>
       <Banner />
       <Service />
       <WorkProcess />
-      <AboutMe />
+      <AboutMe projectCount={projectCount} />
       <Experience />
       <SkillProgress />
       <Portfolio initialProjects={initialProjects} />

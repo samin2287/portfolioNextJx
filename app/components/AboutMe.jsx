@@ -3,6 +3,7 @@ import Container from "./Container";
 import Image from "next/image";
 import Button from "./Button";
 import Link from "next/link";
+import { portfolioData } from "./constant";
 import { FaAward, FaCheckCircle, FaLaptopCode, FaRocket } from "react-icons/fa";
 import {
   SiReact,
@@ -120,7 +121,13 @@ const stats = [
   },
 ];
 
-const AboutMe = () => {
+const AboutMe = ({ projectCount = portfolioData.all.length }) => {
+  const resolvedStats = stats.map((stat) =>
+    stat.label === "Projects Completed"
+      ? { ...stat, value: String(projectCount) }
+      : stat
+  );
+
   return (
     <section id="about" data-aos="fade-up" data-aos-duration="700" className="py-12 sm:py-16 lg:py-20">
       <Container>
@@ -236,7 +243,7 @@ const AboutMe = () => {
 
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-6 pt-6 border-t border-gray-800">
-              {stats.map((stat, index) => {
+              {resolvedStats.map((stat, index) => {
                 const Icon = stat.icon;
                 return (
                   <div

@@ -19,17 +19,35 @@ import {
 import { client } from "../../../sanity/lib/client";
 import { groq } from "next-sanity";
 import { urlForImage } from "../../../sanity/lib/image";
+import { projectsQuery } from "../../../sanity/lib/queries";
+
+export const revalidate = 60;
+
+const CATEGORY_LABELS = {
+  fullstack: "Full Stack",
+  backend: "Backend / API",
+  frontend: "Frontend",
+  webflow: "Webflow",
+};
+
+function getCategoryLabel(category, customLabel) {
+  return customLabel || CATEGORY_LABELS[category] || category;
+}
+
+function resolveProjectImage(image, width) {
+  if (image?.asset) {
+    const builder = urlForImage(image);
+    return (width ? builder?.width(width) : builder)?.url() || "/webflow-project1.png";
+  }
+  return typeof image === "string" ? image : "/webflow-project1.png";
+}
 
 async function getProject(id) {
-  const local = portfolioData.all.find(
-    (p) => p.id === id || p.slug === id || String(p.numericId) === id
-  );
-  if (local) return local;
-
   try {
     const sanityProject = await client.fetch(
       groq`*[_type == "project" && (slug.current == $id || _id == $id)][0]`,
-      { id }
+      { id },
+      { next: { revalidate: 60 } }
     );
     if (sanityProject) {
       const rawCaseStudy = sanityProject.caseStudy || {};
@@ -110,22 +128,11 @@ async function getProject(id) {
       return {
         ...sanityProject,
         id: sanityProject.slug?.current || sanityProject._id,
-        image: sanityProject.image?.asset
-          ? urlForImage(sanityProject.image)?.url()
-          : typeof sanityProject.image === "string"
-          ? sanityProject.image
-          : "/webflow-project1.png",
-        categoryLabel:
-          sanityProject.categoryLabel ||
-          (sanityProject.category === "fullstack"
-            ? "Full Stack"
-            : sanityProject.category === "backend"
-            ? "Backend / API"
-            : sanityProject.category === "frontend"
-            ? "Frontend"
-            : sanityProject.category === "webflow"
-            ? "Webflow"
-            : sanityProject.category),
+        image: resolveProjectImage(sanityProject.image),
+        categoryLabel: getCategoryLabel(
+          sanityProject.category,
+          sanityProject.categoryLabel
+        ),
         caseStudy,
       };
     }
@@ -133,13 +140,60 @@ async function getProject(id) {
     console.warn("Could not fetch project from Sanity:", err);
   }
 
-  return null;
+  return (
+    portfolioData.all.find(
+      (p) => p.id === id || p.slug === id || String(p.numericId) === id
+    ) || null
+  );
 }
 
-export function generateStaticParams() {
-  return portfolioData.all.map((project) => ({
+async function getOtherProjects(currentId) {
+  try {
+    const sanityProjects = await client.fetch(
+      projectsQuery,
+      {},
+      { next: { revalidate: 60 } }
+    );
+    if (Array.isArray(sanityProjects) && sanityProjects.length > 0) {
+      return sanityProjects
+        .map((p) => ({
+          ...p,
+          id: p.slug || p._id,
+          image: resolveProjectImage(p.image, 800),
+          categoryLabel: getCategoryLabel(p.category, p.categoryLabel),
+        }))
+        .filter((p) => p.id !== currentId)
+        .slice(0, 3);
+    }
+  } catch (err) {
+    console.warn("Could not fetch other projects from Sanity:", err);
+  }
+
+  return portfolioData.all
+    .filter((p) => p.id !== currentId)
+    .slice(0, 3);
+}
+
+export async function generateStaticParams() {
+  const fallbackParams = portfolioData.all.map((project) => ({
     id: project.id,
   }));
+
+  try {
+    const sanityProjects = await client.fetch(projectsQuery);
+    if (Array.isArray(sanityProjects) && sanityProjects.length > 0) {
+      const seen = new Set(fallbackParams.map((p) => p.id));
+      const sanityParams = sanityProjects
+        .map((p) => p.slug || p._id)
+        .filter((id) => id && !seen.has(id))
+        .map((id) => ({ id }));
+      return [...sanityParams, ...fallbackParams];
+    }
+  } catch (err) {
+    console.warn("Could not fetch project params from Sanity:", err);
+  }
+
+  return fallbackParams;
 }
 
 export async function generateMetadata({ params }) {
@@ -167,9 +221,7 @@ export default async function ProjectDetailPage({ params }) {
   }
 
   const { caseStudy } = project;
-  const otherProjects = portfolioData.all
-    .filter((p) => p.id !== project.id)
-    .slice(0, 3);
+  const otherProjects = await getOtherProjects(project.id);
 
   return (
     <div className="min-h-screen bg-gray-900 text-white py-12 sm:py-16">
