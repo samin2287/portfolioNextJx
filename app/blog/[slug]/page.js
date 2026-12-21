@@ -107,9 +107,14 @@ export async function generateMetadata({ params }) {
         ? post.image
         : null;
 
+  const canonicalSlug = encodeURIComponent(post.slug || slug);
+
   return {
     title: post.title,
     description: post.summary,
+    alternates: {
+      canonical: `/blog/${canonicalSlug}`,
+    },
     openGraph: {
       title: post.title,
       description: post.summary,

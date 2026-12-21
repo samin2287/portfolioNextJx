@@ -206,9 +206,14 @@ export async function generateMetadata({ params }) {
     };
   }
 
+  const canonicalId = encodeURIComponent(project.id || id);
+
   return {
     title: project.title,
     description: project.description,
+    alternates: {
+      canonical: `/projects/${canonicalId}`,
+    },
   };
 }
 

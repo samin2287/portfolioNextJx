@@ -10,6 +10,7 @@ const jetbrains = JetBrains_Mono({
 });
 
 export const metadata = {
+  metadataBase: new URL("https://www.zubayersamin.com"),
   title: {
     default: "Zubayer Mahmud Samin | Frontend & Webflow Developer",
     template: "%s | Zubayer Mahmud Samin",
@@ -30,7 +31,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://github.com/samin2287",
+    url: "https://www.zubayersamin.com",
     siteName: "Zubayer Mahmud Samin Portfolio",
     title: "Zubayer Mahmud Samin | Frontend & Webflow Developer",
     description:

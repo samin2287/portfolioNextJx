@@ -16,6 +16,12 @@ import { portfolioData } from "./components/constant";
 // ISR: Cache static HTML and revalidate in background every 60 seconds
 export const revalidate = 60;
 
+export const metadata = {
+  alternates: {
+    canonical: "/",
+  },
+};
+
 async function getInitialData() {
   try {
     const [sanityPosts, sanityProjects] = await Promise.all([
